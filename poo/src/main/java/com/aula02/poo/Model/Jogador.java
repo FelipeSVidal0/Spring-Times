@@ -18,4 +18,6 @@ public class Jogador {
     @ManyToOne
     @JoinColumn( name = "time_id")
     private Time time;
+
+
 }

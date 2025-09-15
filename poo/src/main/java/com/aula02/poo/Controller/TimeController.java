@@ -4,6 +4,7 @@ import com.aula02.poo.Model.Time;
 import com.aula02.poo.Repositories.TimeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -23,5 +24,10 @@ public class TimeController {
     @GetMapping
     public List<Time> getAll(){
         return timeRepository.findAll();
+    }
+
+    @GetMapping("/cidade/{cidade}")
+    public List<Time> getByCidade(@PathVariable("cidade") String cidade) {
+        return timeRepository.findByCidade(cidade);
     }
 }
