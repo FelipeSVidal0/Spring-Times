@@ -1,0 +1,27 @@
+package com.aula02.poo.Controller;
+
+import com.aula02.poo.Model.Time;
+import com.aula02.poo.Repositories.TimeRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/time")
+public class TimeController {
+    @Autowired
+    private TimeRepository timeRepository;
+
+    private TimeController(TimeRepository timeRepository){
+        this.timeRepository = timeRepository;
+    }
+
+    @GetMapping
+    public List<Time> getAll(){
+        return timeRepository.findAll();
+    }
+}
